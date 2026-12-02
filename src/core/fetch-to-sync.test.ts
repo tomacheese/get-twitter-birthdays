@@ -1,4 +1,4 @@
-import type { Auth } from 'googleapis'
+import { Auth } from 'googleapis'
 import type { ApiUser, CalendarEventsStorage } from '../shared/types'
 import {
   createCalendarEvent,
@@ -117,7 +117,7 @@ describe('fetch to calendar sync', () => {
       'output.json',
       'progress.json'
     )
-    await syncToGoogleCalendar({} as Auth.OAuth2Client, result.output, {
+    await syncToGoogleCalendar(new Auth.OAuth2Client(), result.output, {
       followingComplete: result.complete,
     })
 

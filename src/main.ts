@@ -94,12 +94,11 @@ async function main(): Promise<number> {
   return exitCode
 }
 
-main().then(
-  (exitCode) => {
+main()
+  .then((exitCode) => {
     process.exitCode = exitCode
-  },
-  (error: unknown) => {
+  })
+  .catch((error: unknown) => {
     console.error('Fatal error occurred', error)
     process.exitCode = 1
-  }
-)
+  })

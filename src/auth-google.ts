@@ -14,13 +14,11 @@ async function main(): Promise<number> {
   }
 }
 
-// eslint-disable-next-line no-void
-void main().then(
-  (exitCode) => {
+void main()
+  .then((exitCode) => {
     process.exitCode = exitCode
-  },
-  (error: unknown) => {
+  })
+  .catch((error: unknown) => {
     console.error('Fatal error occurred', error)
     process.exitCode = 1
-  }
-)
+  })

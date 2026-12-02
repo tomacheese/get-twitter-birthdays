@@ -1,4 +1,4 @@
-import type { Auth } from 'googleapis'
+import { Auth } from 'googleapis'
 import type { BirthdateInfo } from '../shared/types'
 import {
   formatBirthdateAsDateRange,
@@ -12,6 +12,7 @@ const mockEventsGet = jest.fn()
 const mockEventsUpdate = jest.fn()
 
 jest.mock('googleapis', () => ({
+  Auth: jest.requireActual<typeof import('googleapis')>('googleapis').Auth,
   google: {
     calendar: () => ({
       calendars: { get: mockCalendarsGet },
@@ -28,7 +29,7 @@ jest.mock('../shared/config', () => ({
   GOOGLE_CALENDAR_ID: 'primary',
 }))
 
-const oauth2Client = {} as Auth.OAuth2Client
+const oauth2Client = new Auth.OAuth2Client()
 
 function makeBirthdate(
   month: number,

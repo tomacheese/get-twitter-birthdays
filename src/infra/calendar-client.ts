@@ -1,12 +1,11 @@
 import { google } from 'googleapis'
 import { createHash } from 'node:crypto'
-// eslint-disable-next-line camelcase
+
 import type { calendar_v3, Auth } from 'googleapis'
 import type { BirthdateInfo } from '../shared/types'
 import { GOOGLE_CALENDAR_ID } from '../shared/config'
 import { withGoogleRetry } from '../shared/google-retry'
 
-// eslint-disable-next-line camelcase
 type CalendarEvent = calendar_v3.Schema$Event
 type OAuth2Client = Auth.OAuth2Client
 

@@ -1,4 +1,4 @@
-import type { Auth } from 'googleapis'
+import { Auth } from 'googleapis'
 import type {
   BirthdayEntry,
   BirthdaysOutput,
@@ -39,7 +39,7 @@ jest.mock('../infra/storage', () => ({
   saveCalendarEvents: jest.fn(),
 }))
 
-const oauth2Client = {} as Auth.OAuth2Client
+const oauth2Client = new Auth.OAuth2Client()
 
 /**
  * Creates a birthday entry for tests.
@@ -101,12 +101,11 @@ function makeEvents(ids: string[]): CalendarEventsStorage {
 
 /**
  * Creates sequential user IDs.
- * @param prefix ID prefix
  * @param count Number of IDs
  * @returns User IDs
  */
-function makeIds(prefix: string, count: number): string[] {
-  return Array.from({ length: count }, (_, index) => `${prefix}${index}`)
+function makeIds(count: number): string[] {
+  return Array.from({ length: count }, (_, index) => `stale${index}`)
 }
 
 /**
@@ -150,7 +149,7 @@ describe('syncToGoogleCalendar reconcile', () => {
   })
 
   it('does not delete when the following list is incomplete, even with deletion candidates', async () => {
-    const stale = makeIds('stale', 3)
+    const stale = makeIds(3)
     jest.mocked(loadCalendarEvents).mockReturnValue(makeEvents(['a', ...stale]))
 
     await syncToGoogleCalendar(oauth2Client, makeOutput(['a']), {
@@ -231,7 +230,7 @@ describe('syncToGoogleCalendar reconcile', () => {
 
   it('deletes even beyond the usual limit when the limit is 0 (unlimited)', async () => {
     mockConfig.maxDeletions = 0
-    const stale = makeIds('stale', 25)
+    const stale = makeIds(25)
     jest.mocked(loadCalendarEvents).mockReturnValue(makeEvents(['a', ...stale]))
 
     await syncToGoogleCalendar(oauth2Client, makeOutput(['a']), {

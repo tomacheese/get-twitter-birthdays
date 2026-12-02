@@ -61,7 +61,6 @@ function escapeHtml(text: string): string {
  * @returns OAuth2Client
  */
 function createOAuth2Client(credentials: GoogleCredentials): OAuth2Client {
-  // eslint-disable-next-line camelcase
   const { client_id, client_secret } = credentials.installed
   return new google.auth.OAuth2(client_id, client_secret, REDIRECT_URI)
 }
