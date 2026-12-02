@@ -80,13 +80,12 @@ describe('performLoopbackAuth', () => {
     state: string
     authUrl: URL
   }> {
-    const settled = performLoopbackAuth(client).then(
-      (value): Settled => ({ ok: true, value }),
-      (error: unknown): Settled => ({
+    const settled = performLoopbackAuth(client)
+      .then((value): Settled => ({ ok: true, value }))
+      .catch((error: unknown): Settled => ({
         ok: false,
         error: error instanceof Error ? error : new Error(String(error)),
-      })
-    )
+      }))
     await waitFor(() =>
       logSpy.mock.calls.some((call) =>
         String(call[0]).startsWith('✅ Loopback server started')
