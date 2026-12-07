@@ -68,6 +68,6 @@
     "cycletls": "2.0.5",
     "googleapis": "191.0.0",
     "headers-polyfill": "5.0.1",
-    "twitter-openapi-typescript": "0.1.10"
+    "twitter-openapi-typescript": "0.1.12"
   }
 }
