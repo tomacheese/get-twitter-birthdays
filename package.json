@@ -51,6 +51,7 @@
   },
   "scripts": {
     "auth:google": "tsx ./src/auth-google.ts",
+    "build": "tsc -p tsconfig.build.json",
     "dev": "tsx watch ./src/main.ts",
     "fix": "run-s fix:prettier fix:eslint",
     "fix:eslint": "eslint . -c eslint.config.mjs --fix",
@@ -58,9 +59,9 @@
     "lint": "run-p lint:prettier lint:eslint lint:tsc",
     "lint:eslint": "eslint . -c eslint.config.mjs",
     "lint:prettier": "prettier --check src",
-    "lint:tsc": "tsc",
+    "lint:tsc": "tsc --noEmit --incremental false",
     "preinstall": "npx only-allow pnpm",
-    "start": "tsx ./src/main.ts",
+    "start": "node dist/main.js",
     "test": "jest --runInBand --passWithNoTests --detectOpenHandles --forceExit --coverage"
   },
   "dependencies": {

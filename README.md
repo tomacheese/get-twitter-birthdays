@@ -33,8 +33,11 @@ Environment variables take precedence over the file (see [Environment variables]
 ### 3. Run
 
 ```bash
+pnpm build
 pnpm start
 ```
+
+`pnpm build` compiles the TypeScript into `dist/`, and `pnpm start` runs the compiled `dist/main.js` with `node`.
 
 On success, the result is written to `data/birthdays.json`.
 
@@ -118,6 +121,7 @@ Open the printed URL in a browser and complete the authentication. The callback 
 #### 3. Run
 
 ```bash
+pnpm build
 pnpm start
 ```
 
@@ -129,11 +133,11 @@ The Docker image only moves the Twitter-related paths to `/data`, so point the G
 
 ```bash
 # Authenticate
-docker run -it --rm --entrypoint pnpm -p 127.0.0.1:3000:3000 -v "${PWD}/data:/data" \
+docker run -it --rm --entrypoint node -p 127.0.0.1:3000:3000 -v "${PWD}/data:/data" \
   -e GOOGLE_AUTH_BIND_HOST=0.0.0.0 \
   -e GOOGLE_CREDENTIALS_PATH=/data/google-credentials.json \
   -e GOOGLE_TOKEN_CACHE_PATH=/data/google-tokens.json \
-  get-twitter-birthdays auth:google
+  get-twitter-birthdays dist/auth-google.js
 
 # Run (syncs the calendar automatically)
 docker run --rm -v "${PWD}/data:/data" \
@@ -222,6 +226,8 @@ Either can instead be set in `data/config.json`.
 
 ```bash
 pnpm dev     # run src/main.ts with tsx watch
+pnpm build   # compile src into dist with tsc (tests excluded)
+pnpm start   # run the compiled dist/main.js with node (run pnpm build first)
 pnpm test    # run the Jest tests
 ```
 

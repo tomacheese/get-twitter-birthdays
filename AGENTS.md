@@ -20,9 +20,10 @@ A CLI tool that fetches the birthdays of the Twitter/X users you follow and save
 
 ```bash
 pnpm install        # install dependencies (other package managers are rejected by preinstall)
-pnpm start          # run src/main.ts with tsx
-pnpm dev            # run src/main.ts with tsx watch
-pnpm auth:google    # run the Google OAuth 2.0 flow for Calendar sync
+pnpm build          # compile src into dist with tsc -p tsconfig.build.json (tests excluded)
+pnpm start          # run the compiled dist/main.js with node (build first; no auto-build)
+pnpm dev            # run src/main.ts with tsx watch (TypeScript is run directly only by `dev` and `auth:google`)
+pnpm auth:google    # run the Google OAuth 2.0 flow for Calendar sync with tsx (host use; the image runs dist/auth-google.js)
 pnpm lint           # prettier --check + eslint + tsc (type check)
 pnpm fix            # prettier --write + eslint --fix
 pnpm test           # jest with coverage
@@ -34,6 +35,8 @@ Run `pnpm lint` and `pnpm test` before committing. Node.js and pnpm versions are
 
 - `src/main.ts`: entry point (fetch following → extract birthdays → write output → optional Calendar sync)
 - `src/auth-google.ts`: entry point for `pnpm auth:google`
+- `tsconfig.build.json`: build-only config (extends `tsconfig.json`, excludes tests)
+- `Dockerfile` / `entrypoint.sh`: multi-stage image (the builder compiles, `prod-deps` installs production dependencies, the runner has no pnpm) that starts `exec node dist/main.js "$@"`. The pnpm tag in the `Dockerfile` and `.devcontainer/devcontainer.json` must equal `packageManager` (`src/docker-pnpm.test.ts` checks this).
 - `src/core/`: domain logic
   - `following.ts`: fetches the following list and details. Returns `complete` (whether the result is a complete snapshot), stored as `snapshotComplete` in the progress file.
   - `output.ts`: builds the output JSON.
